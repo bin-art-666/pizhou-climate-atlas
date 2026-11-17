@@ -1,0 +1,28 @@
+{
+  "downloaded_at_utc": "2026-11-17T02:19:33.980844+00:00",
+  "source": "Open-Meteo Historical Weather API / ERA5",
+  "documentation": "https://open-meteo.com/en/docs/historical-weather-api",
+  "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.31&longitude=117.95&start_date=2015-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Csunshine_duration%2Cshortwave_radiation_sum&timezone=Asia%2FShanghai&models=era5",
+  "parameters": {
+    "latitude": 34.31,
+    "longitude": 117.95,
+    "start_date": "2015-01-01",
+    "end_date": "2025-12-31",
+    "daily": "temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum,sunshine_duration,shortwave_radiation_sum",
+    "timezone": "Asia/Shanghai",
+    "models": "era5"
+  },
+  "returned_latitude": 34.25,
+  "returned_longitude": 118.0,
+  "returned_elevation_m": 30.0,
+  "units": {
+    "time": "iso8601",
+    "temperature_2m_mean": "°C",
+    "temperature_2m_max": "°C",
+    "temperature_2m_min": "°C",
+    "precipitation_sum": "mm",
+    "sunshine_duration": "s",
+    "shortwave_radiation_sum": "MJ/m²"
+  },
+  "limitations": "Reanalysis grid point; not station observations or citywide mean. Sunshine is derived."
+}

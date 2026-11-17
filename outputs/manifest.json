@@ -1,0 +1,828 @@
+{
+  "generated_at_utc": "2026-11-17T03:07:37.762872+00:00",
+  "raw_input_sha256": "f7593e6e931fed641f93909c790f0bdbfd4382f51581cb7c88590b7222a35157",
+  "thresholds": {
+    "temperature_c": 35.0,
+    "precipitation_mm": 0.1,
+    "min_days": 3
+  },
+  "tables": {
+    "annual": {
+      "rows": 11,
+      "columns": [
+        "year",
+        "temperature_mean",
+        "temperature_max",
+        "temperature_min",
+        "temperature_range_mean",
+        "precipitation",
+        "sunshine_hours",
+        "shortwave_radiation",
+        "high_temperature_days",
+        "wet_days",
+        "longest_dry_days",
+        "max_daily_precipitation",
+        "days"
+      ],
+      "dtypes": {
+        "year": "int64",
+        "temperature_mean": "float64",
+        "temperature_max": "float64",
+        "temperature_min": "float64",
+        "temperature_range_mean": "float64",
+        "precipitation": "float64",
+        "sunshine_hours": "float64",
+        "shortwave_radiation": "float64",
+        "high_temperature_days": "float64",
+        "wet_days": "float64",
+        "longest_dry_days": "float64",
+        "max_daily_precipitation": "float64",
+        "days": "float64"
+      },
+      "path": "outputs/tables/annual.csv",
+      "sha256": "19d056ce34e47b1818f1c281149d4413a666e1905fcc4f09d772065c971fb995"
+    },
+    "monthly": {
+      "rows": 132,
+      "columns": [
+        "year",
+        "month",
+        "temperature_mean",
+        "temperature_max",
+        "temperature_min",
+        "temperature_range_mean",
+        "precipitation",
+        "sunshine_hours",
+        "shortwave_radiation",
+        "high_temperature_days",
+        "wet_days",
+        "longest_dry_days",
+        "max_daily_precipitation",
+        "days"
+      ],
+      "dtypes": {
+        "year": "int64",
+        "month": "int64",
+        "temperature_mean": "float64",
+        "temperature_max": "float64",
+        "temperature_min": "float64",
+        "temperature_range_mean": "float64",
+        "precipitation": "float64",
+        "sunshine_hours": "float64",
+        "shortwave_radiation": "float64",
+        "high_temperature_days": "float64",
+        "wet_days": "float64",
+        "longest_dry_days": "float64",
+        "max_daily_precipitation": "float64",
+        "days": "float64"
+      },
+      "path": "outputs/tables/monthly.csv",
+      "sha256": "bcdedc7b5d721014e2c4a46a85e62933b8b064e3c6575529fc5af3f4e2bde876"
+    },
+    "monthly_climatology": {
+      "rows": 12,
+      "columns": [
+        "month",
+        "temperature_mean",
+        "precipitation",
+        "sunshine_hours",
+        "shortwave_radiation"
+      ],
+      "dtypes": {
+        "month": "int64",
+        "temperature_mean": "float64",
+        "precipitation": "float64",
+        "sunshine_hours": "float64",
+        "shortwave_radiation": "float64"
+      },
+      "path": "outputs/tables/monthly_climatology.csv",
+      "sha256": "b7d5b55fb4f1f0adf80f3dfb8bb0f5a6c8e67f2de40081ba6e6f9e9dc08285ed"
+    },
+    "monthly_anomalies": {
+      "rows": 132,
+      "columns": [
+        "year",
+        "month",
+        "temperature_mean",
+        "precipitation",
+        "sunshine_hours",
+        "shortwave_radiation"
+      ],
+      "dtypes": {
+        "year": "int64",
+        "month": "int64",
+        "temperature_mean": "float64",
+        "precipitation": "float64",
+        "sunshine_hours": "float64",
+        "shortwave_radiation": "float64"
+      },
+      "path": "outputs/tables/monthly_anomalies.csv",
+      "sha256": "9d2aaadaa499d9789d63df530a33780c465b3ec777566c6b54c413354b911da8"
+    },
+    "seasonal": {
+      "rows": 43,
+      "columns": [
+        "season_year",
+        "season",
+        "temperature_mean",
+        "temperature_max",
+        "temperature_min",
+        "temperature_range_mean",
+        "precipitation",
+        "sunshine_hours",
+        "shortwave_radiation",
+        "high_temperature_days",
+        "wet_days",
+        "longest_dry_days",
+        "max_daily_precipitation",
+        "days"
+      ],
+      "dtypes": {
+        "season_year": "int64",
+        "season": "str",
+        "temperature_mean": "float64",
+        "temperature_max": "float64",
+        "temperature_min": "float64",
+        "temperature_range_mean": "float64",
+        "precipitation": "float64",
+        "sunshine_hours": "float64",
+        "shortwave_radiation": "float64",
+        "high_temperature_days": "float64",
+        "wet_days": "float64",
+        "longest_dry_days": "float64",
+        "max_daily_precipitation": "float64",
+        "days": "float64"
+      },
+      "path": "outputs/tables/seasonal.csv",
+      "sha256": "9304ec45ad35918a385743195432e3fde1b4731a829b16a6eeb6cecc3fc8b1ed"
+    },
+    "trends": {
+      "rows": 4,
+      "columns": [
+        "variable",
+        "n",
+        "slope_per_year",
+        "intercept",
+        "r_squared",
+        "p_value",
+        "standard_error"
+      ],
+      "dtypes": {
+        "variable": "str",
+        "n": "int64",
+        "slope_per_year": "float64",
+        "intercept": "float64",
+        "r_squared": "float64",
+        "p_value": "float64",
+        "standard_error": "float64"
+      },
+      "path": "outputs/tables/trends.csv",
+      "sha256": "e7daf66eb70fc20918e8320c24cc3bbccc7157162c50cf725a3351567be2422c"
+    },
+    "correlations": {
+      "rows": 36,
+      "columns": [
+        "dataset",
+        "method",
+        "variable_a",
+        "variable_b",
+        "n",
+        "r",
+        "p_value"
+      ],
+      "dtypes": {
+        "dataset": "str",
+        "method": "str",
+        "variable_a": "str",
+        "variable_b": "str",
+        "n": "int64",
+        "r": "float64",
+        "p_value": "float64"
+      },
+      "path": "outputs/tables/correlations.csv",
+      "sha256": "7b3c648fd871a64d57cd9bb75806afd4cae1b651af8bcf60c42e080f9e2d3481"
+    },
+    "descriptive_statistics": {
+      "rows": 7,
+      "columns": [
+        "variable",
+        "count",
+        "mean",
+        "sample_std",
+        "min",
+        "5%",
+        "25%",
+        "median",
+        "75%",
+        "95%",
+        "max",
+        "population_std",
+        "sample_variance",
+        "skewness",
+        "zero_days"
+      ],
+      "dtypes": {
+        "variable": "str",
+        "count": "float64",
+        "mean": "float64",
+        "sample_std": "float64",
+        "min": "float64",
+        "5%": "float64",
+        "25%": "float64",
+        "median": "float64",
+        "75%": "float64",
+        "95%": "float64",
+        "max": "float64",
+        "population_std": "float64",
+        "sample_variance": "float64",
+        "skewness": "float64",
+        "zero_days": "int64"
+      },
+      "path": "outputs/tables/descriptive_statistics.csv",
+      "sha256": "8032714db7aa76446f1395841dcefbae203a7699e6e754c3e3b8c3d2131b4888"
+    },
+    "seasonal_statistics": {
+      "rows": 28,
+      "columns": [
+        "season",
+        "variable",
+        "n",
+        "mean",
+        "median",
+        "sample_std",
+        "min",
+        "max"
+      ],
+      "dtypes": {
+        "season": "str",
+        "variable": "str",
+        "n": "int64",
+        "mean": "float64",
+        "median": "float64",
+        "sample_std": "float64",
+        "min": "float64",
+        "max": "float64"
+      },
+      "path": "outputs/tables/seasonal_statistics.csv",
+      "sha256": "bb28590b48bfcdb8509a864ab69d1039611c9aa31ede648be3316427fd83735a"
+    },
+    "extreme_dates": {
+      "rows": 40,
+      "columns": [
+        "variable",
+        "direction",
+        "rank",
+        "date",
+        "value"
+      ],
+      "dtypes": {
+        "variable": "str",
+        "direction": "str",
+        "rank": "int64",
+        "date": "datetime64[us]",
+        "value": "float64"
+      },
+      "path": "outputs/tables/extreme_dates.csv",
+      "sha256": "bd5167ad35160ccff247843a22ce0558edf365dc54861181716cda6d9621fa14"
+    },
+    "statistical_flags": {
+      "rows": 1303,
+      "columns": [
+        "date",
+        "month",
+        "variable",
+        "value",
+        "lower",
+        "upper",
+        "action"
+      ],
+      "dtypes": {
+        "date": "datetime64[us]",
+        "month": "int64",
+        "variable": "str",
+        "value": "float64",
+        "lower": "float64",
+        "upper": "float64",
+        "action": "str"
+      },
+      "path": "outputs/tables/statistical_flags.csv",
+      "sha256": "7db5e163ef62e201586133c2c2e04be7c25e512f224d9327e43c0285f0c6971b"
+    },
+    "classified_daily": {
+      "rows": 4018,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "season",
+        "precipitation_class",
+        "temperature_class",
+        "sunshine_quantile",
+        "hot",
+        "dry"
+      ],
+      "dtypes": {
+        "date": "datetime64[us]",
+        "year": "int32",
+        "month": "int32",
+        "season": "str",
+        "precipitation_class": "category",
+        "temperature_class": "category",
+        "sunshine_quantile": "str",
+        "hot": "bool",
+        "dry": "bool"
+      },
+      "path": "outputs/tables/classified_daily.csv",
+      "sha256": "1134beb97bd3bb921ab57eca122dd17f44c23d6baf620a8f69ed8a0fd758aea0"
+    },
+    "class_frequencies": {
+      "rows": 19,
+      "columns": [
+        "variable",
+        "category",
+        "count",
+        "proportion"
+      ],
+      "dtypes": {
+        "variable": "str",
+        "category": "str",
+        "count": "int64",
+        "proportion": "float64"
+      },
+      "path": "outputs/tables/class_frequencies.csv",
+      "sha256": "79728ab425ed2f884138106f2437cd8c7dc37d32a761c6a1e05722975f641ce1"
+    },
+    "monthly_precipitation_classes": {
+      "rows": 12,
+      "columns": [
+        "month",
+        "<0.1",
+        "0.1–<10",
+        "10–<25",
+        "25–<50",
+        "50–<100",
+        "100–<250",
+        "≥250"
+      ],
+      "dtypes": {
+        "month": "int64",
+        "<0.1": "int64",
+        "0.1–<10": "int64",
+        "10–<25": "int64",
+        "25–<50": "int64",
+        "50–<100": "int64",
+        "100–<250": "int64",
+        "≥250": "int64"
+      },
+      "path": "outputs/tables/monthly_precipitation_classes.csv",
+      "sha256": "82837a86ecd770695baf9d413de5d877e124be8a6a70e0eab0475ddbf9c6c7a5"
+    },
+    "monthly_precipitation_class_shares": {
+      "rows": 12,
+      "columns": [
+        "month",
+        "<0.1",
+        "0.1–<10",
+        "10–<25",
+        "25–<50",
+        "50–<100",
+        "100–<250",
+        "≥250"
+      ],
+      "dtypes": {
+        "month": "int64",
+        "<0.1": "float64",
+        "0.1–<10": "float64",
+        "10–<25": "float64",
+        "25–<50": "float64",
+        "50–<100": "float64",
+        "100–<250": "float64",
+        "≥250": "float64"
+      },
+      "path": "outputs/tables/monthly_precipitation_class_shares.csv",
+      "sha256": "84ac6e9c6213861714aeabc15f8f0ee60f7d3a0270f189c84088d2bd68b19ed4"
+    },
+    "annual_temperature_classes": {
+      "rows": 11,
+      "columns": [
+        "year",
+        "<0",
+        "0–<10",
+        "10–<20",
+        "20–<30",
+        "30–<35",
+        "35–<37",
+        "37–<40",
+        "≥40"
+      ],
+      "dtypes": {
+        "year": "int32",
+        "<0": "int64",
+        "0–<10": "int64",
+        "10–<20": "int64",
+        "20–<30": "int64",
+        "30–<35": "int64",
+        "35–<37": "int64",
+        "37–<40": "int64",
+        "≥40": "int64"
+      },
+      "path": "outputs/tables/annual_temperature_classes.csv",
+      "sha256": "246e72925df957f8e28e7761b68061041bd5d2c3d174ae34b8501fd309016e90"
+    },
+    "hot_dry_crosstab": {
+      "rows": 528,
+      "columns": [
+        "year",
+        "month",
+        "hot",
+        "dry",
+        "days",
+        "proportion"
+      ],
+      "dtypes": {
+        "year": "int64",
+        "month": "int64",
+        "hot": "bool",
+        "dry": "bool",
+        "days": "int64",
+        "proportion": "float64"
+      },
+      "path": "outputs/tables/hot_dry_crosstab.csv",
+      "sha256": "36f172e38d477fb652a8fa11e4ac3dbc0f2ff9a041f0a6fd3a7f56aac50ff34f"
+    },
+    "hot_dry_overall": {
+      "rows": 4,
+      "columns": [
+        "hot",
+        "dry",
+        "days",
+        "proportion"
+      ],
+      "dtypes": {
+        "hot": "bool",
+        "dry": "bool",
+        "days": "int64",
+        "proportion": "float64"
+      },
+      "path": "outputs/tables/hot_dry_overall.csv",
+      "sha256": "38218f3e6725c8efa85d12115ec75e4bf411e626dc45ce693c29859392003a0b"
+    },
+    "sunshine_quantile_edges": {
+      "rows": 5,
+      "columns": [
+        "edge_number",
+        "hours"
+      ],
+      "dtypes": {
+        "edge_number": "int64",
+        "hours": "float64"
+      },
+      "path": "outputs/tables/sunshine_quantile_edges.csv",
+      "sha256": "7fb0a66357377243b21a01bb220a45470859232ff751533053159a79902f4e94"
+    },
+    "daily_changes": {
+      "rows": 4018,
+      "columns": [
+        "date",
+        "temperature_mean",
+        "temperature_max",
+        "precipitation",
+        "temperature_mean_change",
+        "temperature_max_change",
+        "precipitation_change"
+      ],
+      "dtypes": {
+        "date": "datetime64[us]",
+        "temperature_mean": "float64",
+        "temperature_max": "float64",
+        "precipitation": "float64",
+        "temperature_mean_change": "float64",
+        "temperature_max_change": "float64",
+        "precipitation_change": "float64"
+      },
+      "path": "outputs/tables/daily_changes.csv",
+      "sha256": "cf7949ff6b432a2dcb8c5409d756499edb3a6b228a371ade7e9b1dd7112c9b53"
+    },
+    "annual_changes": {
+      "rows": 11,
+      "columns": [
+        "year",
+        "temperature_mean",
+        "precipitation",
+        "sunshine_hours",
+        "shortwave_radiation",
+        "temperature_mean_difference",
+        "precipitation_difference",
+        "sunshine_hours_difference",
+        "shortwave_radiation_difference"
+      ],
+      "dtypes": {
+        "year": "int64",
+        "temperature_mean": "float64",
+        "precipitation": "float64",
+        "sunshine_hours": "float64",
+        "shortwave_radiation": "float64",
+        "temperature_mean_difference": "float64",
+        "precipitation_difference": "float64",
+        "sunshine_hours_difference": "float64",
+        "shortwave_radiation_difference": "float64"
+      },
+      "path": "outputs/tables/annual_changes.csv",
+      "sha256": "27c5387b30c986b65ef6d7942dd76d1508022852906f22ba6c91800e328edde1"
+    },
+    "monthly_yoy_changes": {
+      "rows": 132,
+      "columns": [
+        "year",
+        "month",
+        "temperature_mean",
+        "precipitation",
+        "sunshine_hours",
+        "shortwave_radiation",
+        "temperature_mean_yoy_difference",
+        "precipitation_yoy_difference",
+        "sunshine_hours_yoy_difference",
+        "shortwave_radiation_yoy_difference"
+      ],
+      "dtypes": {
+        "year": "int64",
+        "month": "int64",
+        "temperature_mean": "float64",
+        "precipitation": "float64",
+        "sunshine_hours": "float64",
+        "shortwave_radiation": "float64",
+        "temperature_mean_yoy_difference": "float64",
+        "precipitation_yoy_difference": "float64",
+        "sunshine_hours_yoy_difference": "float64",
+        "shortwave_radiation_yoy_difference": "float64"
+      },
+      "path": "outputs/tables/monthly_yoy_changes.csv",
+      "sha256": "aaaf6cd9cb3e4a9b0635fc38c9cfcadd0a39f5af4380e1b7853b2c700bf5a3d8"
+    },
+    "temperature_change_extremes": {
+      "rows": 20,
+      "columns": [
+        "date",
+        "temperature_mean",
+        "temperature_max",
+        "precipitation",
+        "temperature_mean_change",
+        "temperature_max_change",
+        "precipitation_change",
+        "direction"
+      ],
+      "dtypes": {
+        "date": "datetime64[us]",
+        "temperature_mean": "float64",
+        "temperature_max": "float64",
+        "precipitation": "float64",
+        "temperature_mean_change": "float64",
+        "temperature_max_change": "float64",
+        "precipitation_change": "float64",
+        "direction": "str"
+      },
+      "path": "outputs/tables/temperature_change_extremes.csv",
+      "sha256": "4fd21d126b4f567e342e8038facb01c988ac824b1b0fce8f4a07fd921375c7ad"
+    },
+    "events": {
+      "rows": 332,
+      "columns": [
+        "event_id",
+        "kind",
+        "start",
+        "end",
+        "duration_days",
+        "max_temperature",
+        "mean_temperature",
+        "temperature_excess_sum",
+        "precipitation_sum",
+        "sunshine_hours",
+        "left_censored",
+        "right_censored",
+        "hot_threshold",
+        "dry_limit",
+        "min_days"
+      ],
+      "dtypes": {
+        "event_id": "str",
+        "kind": "str",
+        "start": "datetime64[us]",
+        "end": "datetime64[us]",
+        "duration_days": "int64",
+        "max_temperature": "float64",
+        "mean_temperature": "float64",
+        "temperature_excess_sum": "float64",
+        "precipitation_sum": "float64",
+        "sunshine_hours": "float64",
+        "left_censored": "bool",
+        "right_censored": "bool",
+        "hot_threshold": "float64",
+        "dry_limit": "float64",
+        "min_days": "int64"
+      },
+      "path": "outputs/tables/events.csv",
+      "sha256": "c3c3f2d97b47fb513a7de71fdb36a4b6b0806bddca0a1efeedbf0617fae90edb"
+    },
+    "compound_events": {
+      "rows": 7,
+      "columns": [
+        "event_id",
+        "kind",
+        "start",
+        "end",
+        "duration_days",
+        "max_temperature",
+        "mean_temperature",
+        "temperature_excess_sum",
+        "precipitation_sum",
+        "sunshine_hours",
+        "left_censored",
+        "right_censored",
+        "hot_threshold",
+        "dry_limit",
+        "min_days"
+      ],
+      "dtypes": {
+        "event_id": "str",
+        "kind": "str",
+        "start": "datetime64[us]",
+        "end": "datetime64[us]",
+        "duration_days": "int64",
+        "max_temperature": "float64",
+        "mean_temperature": "float64",
+        "temperature_excess_sum": "float64",
+        "precipitation_sum": "float64",
+        "sunshine_hours": "float64",
+        "left_censored": "bool",
+        "right_censored": "bool",
+        "hot_threshold": "float64",
+        "dry_limit": "float64",
+        "min_days": "int64"
+      },
+      "path": "outputs/tables/compound_events.csv",
+      "sha256": "08c2e604de131889eb19c6bbf8bbdefef9aeadf63db05d89c6a75cc48310c7a8"
+    },
+    "annual_events": {
+      "rows": 33,
+      "columns": [
+        "year",
+        "kind",
+        "events_started",
+        "events_overlapping",
+        "event_days",
+        "longest_overlap_days"
+      ],
+      "dtypes": {
+        "year": "int32",
+        "kind": "str",
+        "events_started": "int64",
+        "events_overlapping": "int64",
+        "event_days": "int64",
+        "longest_overlap_days": "int64"
+      },
+      "path": "outputs/tables/annual_events.csv",
+      "sha256": "77519ae5867571365f934fdf5ce592875115b02e2f0890aeb57b808e5ff99728"
+    },
+    "monthly_compound_events": {
+      "rows": 12,
+      "columns": [
+        "month",
+        "event_days",
+        "observed_days",
+        "event_day_proportion"
+      ],
+      "dtypes": {
+        "month": "int32",
+        "event_days": "int64",
+        "observed_days": "int64",
+        "event_day_proportion": "float64"
+      },
+      "path": "outputs/tables/monthly_compound_events.csv",
+      "sha256": "25f4dc0b6ed7a7e82a44cca7ee3f001c4e565115400589df19da8bacc624b30d"
+    },
+    "event_daily_flags": {
+      "rows": 4018,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "temperature_max",
+        "precipitation",
+        "sunshine_hours",
+        "compound_event_id"
+      ],
+      "dtypes": {
+        "date": "datetime64[us]",
+        "year": "int32",
+        "month": "int32",
+        "temperature_max": "float64",
+        "precipitation": "float64",
+        "sunshine_hours": "float64",
+        "compound_event_id": "str"
+      },
+      "path": "outputs/tables/event_daily_flags.csv",
+      "sha256": "d38a2e2bc0d8f266636b187d1cab8e00e6aab9d27454be535e0bcc06ec1403e4"
+    },
+    "event_cases": {
+      "rows": 55,
+      "columns": [
+        "date",
+        "temperature_mean",
+        "temperature_max",
+        "temperature_min",
+        "precipitation",
+        "sunshine_hours",
+        "shortwave_radiation",
+        "year",
+        "month",
+        "season",
+        "season_year",
+        "temperature_range",
+        "high_temperature_day",
+        "wet_day",
+        "case_event_id",
+        "is_event_day"
+      ],
+      "dtypes": {
+        "date": "datetime64[us]",
+        "temperature_mean": "float64",
+        "temperature_max": "float64",
+        "temperature_min": "float64",
+        "precipitation": "float64",
+        "sunshine_hours": "float64",
+        "shortwave_radiation": "float64",
+        "year": "int32",
+        "month": "int32",
+        "season": "str",
+        "season_year": "int64",
+        "temperature_range": "float64",
+        "high_temperature_day": "bool",
+        "wet_day": "bool",
+        "case_event_id": "str",
+        "is_event_day": "bool"
+      },
+      "path": "outputs/tables/event_cases.csv",
+      "sha256": "1d5b68a165e53e19b38b38b3a357051c86b415e4db019963e72f40595d4e064d"
+    },
+    "threshold_sensitivity": {
+      "rows": 27,
+      "columns": [
+        "hot_threshold",
+        "dry_limit",
+        "min_days",
+        "event_count",
+        "event_days",
+        "longest_event"
+      ],
+      "dtypes": {
+        "hot_threshold": "float64",
+        "dry_limit": "float64",
+        "min_days": "int64",
+        "event_count": "int64",
+        "event_days": "int64",
+        "longest_event": "int64"
+      },
+      "path": "outputs/tables/threshold_sensitivity.csv",
+      "sha256": "4c8c6912179c2d6bcb20b7e5539663657bb7b12aa92f55fe29ce439cbafc99a6"
+    },
+    "sensitivity_annual": {
+      "rows": 297,
+      "columns": [
+        "hot_threshold",
+        "dry_limit",
+        "min_days",
+        "year",
+        "event_days"
+      ],
+      "dtypes": {
+        "hot_threshold": "float64",
+        "dry_limit": "float64",
+        "min_days": "int64",
+        "year": "int32",
+        "event_days": "int64"
+      },
+      "path": "outputs/tables/sensitivity_annual.csv",
+      "sha256": "663388a8bbc586ea986bf99b0bda1f85e311f5d763973d388adacd0a4f19357f"
+    }
+  },
+  "figures": [
+    "outputs/figures/01_temperature_mean.png",
+    "outputs/figures/02_precipitation.png",
+    "outputs/figures/03_sunshine_hours.png",
+    "outputs/figures/04_monthly_climate.png",
+    "outputs/figures/05_temperature_boxplot.png",
+    "outputs/figures/06_precipitation_heatmap.png",
+    "outputs/figures/07_weather_events.png",
+    "outputs/figures/08_correlations.png",
+    "outputs/figures/09_distributions.png",
+    "outputs/figures/10_classification.png",
+    "outputs/figures/11_temperature_changes.png",
+    "outputs/figures/12_correlation_methods.png",
+    "outputs/figures/13_hot_dry_joint.png",
+    "outputs/figures/14_compound_annual.png",
+    "outputs/figures/15_compound_months.png",
+    "outputs/figures/16_typical_events.png",
+    "outputs/figures/17_threshold_sensitivity.png",
+    "outputs/figures/18_sensitivity_years.png"
+  ]
+}

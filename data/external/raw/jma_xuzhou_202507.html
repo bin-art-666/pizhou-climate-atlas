@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>気象庁｜地点別データ・グラフ (世界の天候データツール（ClimatView 日別値）)</title>
+<meta name="Author" content="気象庁 Japan Meteorological Agency" />
+<meta name="keywords" content="気象庁 Japan Meteorological Agency" />
+<meta name="description" content="気象庁が提供するページです" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<link rel="stylesheet" type="text/css" href="/com/css/define.css" media="all" />
+<script type="text/javascript" src="/com/js/jquery.js"></script>
+<script language="javascript" type="text/javascript" src="./js/jquery-1.11.2.min.js"></script>
+<script language="javascript" type="text/javascript" src="./js/index_js.js"></script>
+<script language="javascript" type="text/javascript" src="./js/country.js"></script>
+<style type="text/css" media="all"><!-- @import url(/com/default.css); --></style>
+<link rel="stylesheet" type="text/css" href="main.css" />
+<link rel="stylesheet" type="text/css" href="modal.css" />
+<link rel="stylesheet" type="text/css" href="chiten.css" />
+<script type="text/javascript">
+
+<!--
+function obj1d(n,e,k,s,r,y,m,d){
+  document.menu.y.options[document.menu.y.selectedIndex].value=y;
+  document.menu.m.options[document.menu.m.selectedIndex].value=m;
+  document.menu.d.options[document.menu.d.selectedIndex].value=d;
+  obj9(n,e,k,s,r);
+}
+
+function obj1(n,e,k,s,r,y,m){
+  document.menu.y.options[document.menu.y.selectedIndex].value=y;
+  document.menu.m.options[document.menu.m.selectedIndex].value=m;
+  obj9(n,e,k,s,r);
+}
+
+function obj9(n,e,k,s,r){
+ var stn=parseInt(n);
+ var scale=parseInt(s);
+ var reg=parseInt(r);
+ var mapkind=parseInt(k);
+
+  var term=document.menu.p.options[document.menu.p.selectedIndex].value;
+  var y=document.menu.y.options[document.menu.y.selectedIndex].value;
+  var m=document.menu.m.options[document.menu.m.selectedIndex].value;
+  var d=document.menu.d.options[document.menu.d.selectedIndex].value;
+ 
+ location.href ='graph_mkhtml_d.php?&n=' + stn + '&p=' + term + '&s=' +  scale + '&r=' +  reg  + '&y=' + y + '&m=' + m + '&d=' + d + '&e=' + e + '&k=' + mapkind;
+}
+
+function obj7(k,r,s,e,y,m,d,lat,lon,ymapscale,xmapscale) {
+ var height=(document.body.clientHeight|| document.documentElement.clientHeight);
+ var width=(document.body.clientWidth||document.documentElement.clientWidth);
+ var scale=parseInt(s);
+ var reg=parseInt(r);
+ var ymapscale;
+ var xmapscale;
+
+ var mapkind=parseInt(k);
+ 
+ lat=(lat-90)*(-1)*ymapscale*scale;
+ if(lon<0){lon=lon+360;}
+ lon=lon+30;
+ if(lon>=360){lon=lon-360;}
+ lon=lon*xmapscale*scale;
+ height=height*0.81;
+ width=width*0.665;
+ //height=height*1;
+ //width=width*1;
+ //var top=lat-(height/2.);
+ //var left=lon-(width/2.);
+ var top=lat-(height/2.1);
+ var left=lon-(width/2.1);
+
+ //var url ='<a class="menu" href="index.php?s=' + scale + '&y=' + y + '&m=' + m + '&e=' + e + '&t=' + top + '&l=' + left + '">&laquo;&nbspマップ表示</a>' ;
+ var url ='<a class="menu" href="index.php?s=' + scale + '&r=' + reg + '&y=' + y + '&m=' + m + '&d=' + d +'&e=' + e + '&t=' + top + '&l=' + left + '&k=' + mapkind + '">&laquo;&nbspマップ表示</a>' ;
+ return(url);
+}
+
+function obj10(k,r,s,e,y,m,d,lat,lon,ymapscale,xmapscale,n) {
+ var stn=parseInt(n);
+ var height=(document.body.clientHeight|| document.documentElement.clientHeight);
+ var width=(document.body.clientWidth||document.documentElement.clientWidth);
+ var scale=parseInt(s);
+ var reg=parseInt(r);
+ var ymapscale;
+ var xmapscale;
+ var mapkind=parseInt(k);
+
+ var url ='<a class="menu2" href="../climatview/graph_mkhtml.php?&n=' + stn + '&r=' + reg + '&y=' + y + '&m=' + m + '&d=' + d +'&e=' + e + '&k=' + mapkind + '" target = "_blank" >&nbsp月統計値の表示(新しいウィンドウが開きます)&raquo;&raquo;</a>' ;
+ return(url);
+}
+
+
+
+// -->
+</script>
+<style type="text/css"> 
+<!--
+  fieldset {
+   padding:5px 10px;
+   width:800px;
+  }
+ 
+  .clear {
+   border-style:none;
+   background-color:transparent;
+   padding:0.6em 2em;
+  }
+  #center {
+   text-align:center;
+  }
+  #info {
+   background-color:#f0fcff;
+   border-style:solid;
+   border-width:2px;
+   border-color:#a0c0fa;
+   margin-top:5px;
+   margin-bottom:5px;
+   padding:5px;
+   width:600px;
+ 
+  }
+  embed {
+   margin-bottom:0em;
+  }
+fieldset {
+background-color: #CCCCFF;
+} 
+fieldset#id2 {
+background-color: #CCFFFF;
+}
+-->
+</style>
+</head>
+<body>
+<!-- モーダルコンテンツ -->
+<div id="modal">
+ <div class="background">検索結果画面</div>
+ <div class="container">
+   <h3>表の地点名をクリックすると「地点別データ・グラフ」を確認できます。</h3>
+   <h3>国・領域別地点検索をやり直す場合には、<input type="botton" class="return" value="ここをクリック" onClick="displayModal(false)" />するか、画面外枠の黒い部分をクリックしてください。</h3>
+   <table class="tbl" summary="地点検索結果"><tr><td></td></tr></table>
+ </div>
+</div>
+<!-- モーダルコンテンツここまで-->
+ 
+<noscript><div>すべての機能をご利用いただくにはJavascriptを有効にしてください。</div></noscript>
+<!--header start -->
+<div id="header_area">
+	<div id="nheader">
+		<div id="logo"><a href="//www.jma.go.jp/jma/index.html"><img src="//www.jma.go.jp/jma/com/images/logo.gif" alt="気象庁" width="120" height="67" /></a></div>
+
+		<div id="header2_right">
+                        <div id="header2_link">
+                                <ul>
+                                        <li xml:lang="en" lang="en"><a href="//www.jma.go.jp/jma/indexe.html">ENGLISH</a></li>
+                                </ul>
+                        </div>
+                        <!-- search -->　
+                        <div id="gsearch">
+                                <form id="cse-search-box" action="//google.com/cse">
+                                        <input type="hidden" name="cx" value="009950868052057056798:0yrbmp7chwi" />
+                                        <input type="hidden" name="ie" value="UTF-8" />
+                                        <input type="text" name="q" />
+					<input type="image" name="sa" src="/jma/com/images/btn_search6.png" alt="検索"/>
+					</form>
+                                <script type="text/javascript" src="//www.google.com/cse/brand?form=cse-search-box&lang=ja"></script>
+                        </div>
+                        <!-- search end-->
+                </div>
+
+		<ul id="gnavi">
+			<li><a href="//www.jma.go.jp/">ホーム</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/menuflash.html">防災情報</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/menureport.html"  class="on">各種データ・資料</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/areas.html">地域の情報</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/menuknowledge.html">知識・解説</a></li>
+			<li><a href="//www.jma.go.jp/jma/menu/menuappli.html">各種申請・ご案内</a></li>
+		</ul>
+	</div>
+</div>
+<!--header end -->
+
+
+<div id="contents_area2">
+	<div id="ncontents2">
+<!-- pankuzu menu -->
+		<ul class="breadcrumb2">
+			<li><a href="//www.jma.go.jp/">ホーム</a>&nbsp;&gt;&nbsp;</li>
+			<li><a href="//www.jma.go.jp/jma/menu/menureport.html">各種データ・資料</a>&nbsp;&gt;&nbsp;</li>
+			<li><a href="//www.data.jma.go.jp/cpdinfo/menu/index.html">地球環境・気候</a>&nbsp;&gt;&nbsp;</li>
+			<li><a href="../index.html">世界の天候</a>&nbsp;&gt;&nbsp;</li>
+			<li><a href="./index.php">世界の天候データツール（ClimatView 日別値）</a>&nbsp;&gt;&nbsp;</li>
+			<li>地点別データ・グラフ</li>
+		</ul>
+<!-- //pankuzu menu -->
+
+
+ 
+<!-- //global menu -->
+
+<div id="main">
+
+<h1>地点別データ・グラフ &nbsp; (世界の天候データツール（ClimatView 日別値））</h1>
+<p>選択された地点のグラフを表示します。<u>表示する期間の最新の年月日を選択してください。</u></p><fieldset><legend>&diams;年月日選択フォーム</legend>
+<form name="menu" id="menu" method="post" action="graph_mkhtml_d.php" style="margin:0 0 5px 0;"><button type="button" onclick="obj1d(58027,0,0,1,1,2024,7,31)" onkeypress="return true">&lt;&lt;&lt;年</button><button type="button" onclick="obj1d(58027,0,0,1,1,2025,6,30)" onkeypress="return true">&lt;&lt;月</button><button type="button" onclick="obj1d(58027,0,0,1,1,2025,7,30)" onkeypress="return true">&lt;日</button><select name="y">
+<option value="2026" >2026</option>
+<option value="2025"  selected="selected">2025</option>
+<option value="2024" >2024</option>
+<option value="2023" >2023</option>
+<option value="2022" >2022</option>
+<option value="2021" >2021</option>
+<option value="2020" >2020</option>
+<option value="2019" >2019</option>
+<option value="2018" >2018</option>
+</select>年
+<select name="m">
+<option value="1" >1</option>
+<option value="2" >2</option>
+<option value="3" >3</option>
+<option value="4" >4</option>
+<option value="5" >5</option>
+<option value="6" >6</option>
+<option value="7"  selected="selected">7</option>
+<option value="8" >8</option>
+<option value="9" >9</option>
+<option value="10" >10</option>
+<option value="11" >11</option>
+<option value="12" >12</option>
+</select>月
+<select name="d">
+<option value="1" >1</option>
+<option value="2" >2</option>
+<option value="3" >3</option>
+<option value="4" >4</option>
+<option value="5" >5</option>
+<option value="6" >6</option>
+<option value="7" >7</option>
+<option value="8" >8</option>
+<option value="9" >9</option>
+<option value="10" >10</option>
+<option value="11" >11</option>
+<option value="12" >12</option>
+<option value="13" >13</option>
+<option value="14" >14</option>
+<option value="15" >15</option>
+<option value="16" >16</option>
+<option value="17" >17</option>
+<option value="18" >18</option>
+<option value="19" >19</option>
+<option value="20" >20</option>
+<option value="21" >21</option>
+<option value="22" >22</option>
+<option value="23" >23</option>
+<option value="24" >24</option>
+<option value="25" >25</option>
+<option value="26" >26</option>
+<option value="27" >27</option>
+<option value="28" >28</option>
+<option value="29" >29</option>
+<option value="30" >30</option>
+<option value="31"  selected="selected">31</option>
+</select>日
+<button type="button" onclick="obj1d(58027,0,0,1,1,2025,8,1)" onkeypress="return true">日&gt;</button><button type="button" onclick="obj1d(58027,0,0,1,1,2025,8,31)" onkeypress="return true">月&gt;&gt;</button><button type="button" onclick="obj1d(58027,0,0,1,1,2026,7,31)" onkeypress="return true">年&gt;&gt;&gt;</button>&nbsp;&nbsp;期間:<select name="p"><option value="31" selected="selected">1か月</option>
+<option value="62">2か月</option>
+<option value="93">3か月</option>
+<option value="183">6か月</option>
+</select>
+<input type="hidden" name="n" value="58027" />
+<button type="button" onclick="obj9(58027,0,0,1,1);"  style="background:#CC66FF; border-color:#FF0000" onkeypress="return true">表示</button><div class="menubar"><script type="text/javascript">
+//<![PCDATA[
+document.write(obj7(0,1,1,0,2025,7,31,34.280000,117.150000,2.777000,2.777000));
+ //]]>
+</script>
+<script type="text/javascript">
+//<![PCDATA[
+document.write(obj10(0,1,1,0,2025,7,31,34.280000,117.150000,2.777000,2.777000,58027));
+ //]]>
+</script>
+</div></form></fieldset>
+<fieldset id="id2"><legend>&diams;国・領域別地点検索フォーム</legend>
+<form action="stationquery" name="stationquery" id="stationquery" style="margin:0 0 5px 0;">
+<input type="hidden" name="s" value="1" />
+<input type="hidden" name="t" value="0.000000" />
+<input type="hidden" name="l" value="0.000000" />
+<input type="hidden" name="e" value="0.000000" />
+<input type="hidden" name="r" value="1" />
+<input type="hidden" name="k" value="0" />
+<input type="hidden" name="y" value="2025" />
+<input type="hidden" name="m" value="7" />
+<input type="hidden" name="d" value="31" />
+<!--地域の選択-->地域区分・地域名：<select name="area" onchange="functionName()"><option selected="selected" value="intro">▼地域区分・地域名を選択してください</option><option value="ea">東アジア</option><option value="sea">東南アジア</option><option value="sas">南アジア</option><option value="ruca">ロシア・中央アジア</option><option value="eu">ヨーロッパ</option><option value="me">中東</option><option value="na">北米</option><option value="ca">中米・カリブ海諸国</option><option value="sa">南米</option><option value="oceania">オセアニア</option><option value="nwaf">北アフリカ・西アフリカ</option><option value="csaf">中部アフリカ・南部アフリカ</option><option value="eaf">東アフリカ</option><option value="ac">南極</option></select><!--国の選択-->&nbsp;&nbsp;国・領域：<select name="country"><option selected="selected" value="0000">▼国を選択してください</option></select><script language="javascript" type="text/javascript" src="./js/countrylist.js"></script><input type="button" id="country_send" value="地点検索" />&nbsp;地点を選択すると「地点別データ・グラフ」のページに移動します。地域区分・地域名に対応する国や領域は<a href="../extreme_world/explanation.html#region">こちらからご確認ください</a>。</form></fieldset><script language="javascript" type="text/javascript" src="./js/country.js"></script><table summary="グラフ"><tr>
+<td align="center">
+<img src="graph_mkimg_d.php?n=58027&amp;y=2025&amp;m=7&amp;d=31&amp;p=31" width="800" height="450" alt="graph" />
+</td></tr>
+</table>
+<div id="info"> シューチョウ（徐州）〔チアンスー（江蘇）省〕 -中華人民共和国&nbsp;&nbsp;<br />
+緯度: 34.28 &deg;N / 経度: 117.15&deg;E&nbsp;&nbsp; 高度: 42(m)</div>
+<table summary="CSVDL" ><tr>
+<td><a href="./download_d.php?n=58027&amp;ys=2025&amp;ms=7&amp;ds=1&amp;ye=2025&amp;me=7&amp;de=31"><img src="./img/download.png" width="127" height="38" align="bottom" alt="ファイルのダウンロード" /></a></td><td align="center">----CSVファイルでダウンロード </td>
+</tr></table>
+<table summary="dailytable" class="list">
+<tr>
+ <th class="list" rowspan="2">年月日</th>
+ <th class="list" colspan="4">日別値</th>
+</tr><tr class="list">
+ <th class="list">日平均気温<br />&#8451;</th>
+ <th class="list">日最高気温<br />&#8451;</th>
+ <th class="list">日最低気温<br />&#8451;</th>
+ <th class="list">日降水量<br />mm</th>
+</tr>
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月1日</th>
+  <td class="list">32.5</td>
+  <td class="list">36.1</td>
+  <td class="list">28.2</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月2日</th>
+  <td class="list">33.8</td>
+  <td class="list">37.8</td>
+  <td class="list">28.7</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月3日</th>
+  <td class="list">34.7</td>
+  <td class="list">38.8</td>
+  <td class="list">29.5</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月4日</th>
+  <td class="list">34.7</td>
+  <td class="list">38.8</td>
+  <td class="list">29.5</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月5日</th>
+  <td class="list">35.0</td>
+  <td class="list">39.5</td>
+  <td class="list">28.6</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月6日</th>
+  <td class="list">33.7</td>
+  <td class="list">39.5</td>
+  <td class="list">28.6</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月7日</th>
+  <td class="list">32.1</td>
+  <td class="list">39.5</td>
+  <td class="list">27.4</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月8日</th>
+  <td class="list">31.2</td>
+  <td class="list">38.2</td>
+  <td class="list">27.0</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月9日</th>
+  <td class="list">30.5</td>
+  <td class="list">35.9</td>
+  <td class="list">26.6</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月10日</th>
+  <td class="list">29.9</td>
+  <td class="list">34.3</td>
+  <td class="list">26.1</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月11日</th>
+  <td class="list">29.8</td>
+  <td class="list">34.3</td>
+  <td class="list">26.1</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月12日</th>
+  <td class="list">30.4</td>
+  <td class="list">34.0</td>
+  <td class="list">26.5</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月13日</th>
+  <td class="list">32.5</td>
+  <td class="list">36.3</td>
+  <td class="list">26.6</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月14日</th>
+  <td class="list">31.2</td>
+  <td class="list">36.4</td>
+  <td class="list">27.3</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月15日</th>
+  <td class="list">32.9</td>
+  <td class="list">36.8</td>
+  <td class="list">27.3</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月16日</th>
+  <td class="list">32.3</td>
+  <td class="list">36.8</td>
+  <td class="list">26.3</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月17日</th>
+  <td class="list">30.3</td>
+  <td class="list">36.2</td>
+  <td class="list">26.3</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月18日</th>
+  <td class="list">31.6</td>
+  <td class="list">36.0</td>
+  <td class="list">26.4</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月19日</th>
+  <td class="list">30.9</td>
+  <td class="list">36.0</td>
+  <td class="list">26.9</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月20日</th>
+  <td class="list">32.6</td>
+  <td class="list">36.4</td>
+  <td class="list">27.7</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月21日</th>
+  <td class="list">31.6</td>
+  <td class="list">36.4</td>
+  <td class="list">28.6</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月22日</th>
+  <td class="list">31.7</td>
+  <td class="list">35.2</td>
+  <td class="list">28.6</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月23日</th>
+  <td class="list">31.2</td>
+  <td class="list">35.2</td>
+  <td class="list">28.0</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月24日</th>
+  <td class="list">31.3</td>
+  <td class="list">35.7</td>
+  <td class="list">27.4</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月25日</th>
+  <td class="list">30.6</td>
+  <td class="list">35.7</td>
+  <td class="list">26.7</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月26日</th>
+  <td class="list">30.7</td>
+  <td class="list">34.9</td>
+  <td class="list">26.7</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月27日</th>
+  <td class="list">31.1</td>
+  <td class="list">35.5</td>
+  <td class="list">27.0</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月28日</th>
+  <td class="list">30.2</td>
+  <td class="list">35.5</td>
+  <td class="list">27.0</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月29日</th>
+  <td class="list">30.5</td>
+  <td class="list">35.0</td>
+  <td class="list">26.5</td>
+  <td class="list">0.1</td>
+ </tr> 
+ <tr>
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月30日</th>
+  <td class="list">30.2</td>
+  <td class="list">34.8</td>
+  <td class="list">25.7</td>
+  <td class="list">0.0</td>
+ </tr> 
+ <tr class="c">
+  <th class="list" style="padding-top:0;padding-bottom:0;">
+  2025年7月31日</th>
+  <td class="list">28.8</td>
+  <td class="list">34.1</td>
+  <td class="list">25.7</td>
+  <td class="list">11.0</td>
+ </tr> 
+</table>
+</div><!-- //contents -->
+
+
+<p class="totop"><a href="#nheader">このページのトップへ</a></p>
+</div>
+</div>
+
+<div id="footer_area">
+ <div id="nfooter">
+  <ul>
+   <li><a href="//www.jma.go.jp/jma/kishou/info/coment.html">気象庁ホームページについて</a></li>
+  </ul>
+ </div>
+</div>
+
+</body>
+</html>
+

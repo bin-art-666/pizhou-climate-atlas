@@ -1,0 +1,17 @@
+{
+  "precipitation_class_count": true,
+  "precipitation_class_proportion": true,
+  "sunshine_quantile_count": true,
+  "sunshine_quantile_proportion": true,
+  "temperature_class_count": true,
+  "temperature_class_proportion": true,
+  "joint_day_count": true,
+  "month_joint_day_count": true,
+  "event_flags": true,
+  "event_year_allocation": true,
+  "event_start_allocation": true,
+  "event_month_allocation": true,
+  "sensitivity_baseline": true,
+  "sensitivity_year_allocation": true,
+  "same_month_yoy_first_year_missing": true
+}

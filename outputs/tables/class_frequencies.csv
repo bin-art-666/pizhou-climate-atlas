@@ -1,0 +1,20 @@
+﻿variable,category,count,proportion
+precipitation_class,<0.1,2603,0.647834743653559
+precipitation_class,0.1–<10,1121,0.27899452463912394
+precipitation_class,10–<25,201,0.05002488800398208
+precipitation_class,25–<50,66,0.01642608262817322
+precipitation_class,50–<100,22,0.0054753608760577405
+precipitation_class,100–<250,5,0.0012444001991040318
+precipitation_class,≥250,0,0.0
+temperature_class,<0,40,0.009955201592832254
+temperature_class,0–<10,745,0.18541562966650074
+temperature_class,10–<20,1036,0.2578397212543554
+temperature_class,20–<30,1381,0.3437033349925336
+temperature_class,30–<35,707,0.1759581881533101
+temperature_class,35–<37,98,0.024390243902439025
+temperature_class,37–<40,11,0.0027376804380288703
+temperature_class,≥40,0,0.0
+sunshine_quantile,"(6.898, 9.795]",1004,0.2498755599800896
+sunshine_quantile,"(-0.001, 6.898]",1005,0.2501244400199104
+sunshine_quantile,"(9.795, 11.5]",1004,0.2498755599800896
+sunshine_quantile,"(11.5, 13.999]",1005,0.2501244400199104

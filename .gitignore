@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
+~$*
+*.tmp
+.env
+.env.*
+!.env.example
+
+# Local document conversion, template copies and visual QA artifacts
+outputs/report_build/
+outputs/template_report/
+
+# Operating-system metadata
+Thumbs.db
+.DS_Store

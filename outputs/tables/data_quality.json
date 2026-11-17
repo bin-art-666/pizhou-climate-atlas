@@ -1,0 +1,23 @@
+{
+  "expected_rows": 4018,
+  "actual_rows": 4018,
+  "duplicate_dates": 0,
+  "missing_dates": [],
+  "extra_dates": [],
+  "missing_values": {
+    "temperature_mean": 0,
+    "temperature_max": 0,
+    "temperature_min": 0,
+    "precipitation": 0,
+    "sunshine_hours": 0,
+    "shortwave_radiation": 0
+  },
+  "nonfinite_values": 0,
+  "temperature_order_violations": 0,
+  "negative_values": {
+    "precipitation": 0,
+    "sunshine_hours": 0,
+    "shortwave_radiation": 0
+  },
+  "passed": true
+}

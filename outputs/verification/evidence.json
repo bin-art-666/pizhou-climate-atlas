@@ -1,0 +1,52 @@
+[
+  {
+    "id": "warning_2022",
+    "source": "https://www.thepaper.cn/newsDetail_forward_18625255",
+    "type": "local_forecast_warning_republished",
+    "finding": "2022-06-17 local warning forecasts >=37C on June 18",
+    "scope": "heat context only; not observed temperature or rain verification"
+  },
+  {
+    "id": "warning_2025",
+    "source": "https://www.cneb.gov.cn/yjxx/csyj/20250705/t20250705_527246103.html",
+    "type": "official_warning_archive",
+    "finding": "2025-07-05 warning includes Pizhou and forecasts >=37C, locally around 40C",
+    "scope": "heat context only"
+  },
+  {
+    "id": "jma_method",
+    "source": "https://www.data.jma.go.jp/cpd/monitor/dailyview/explanation.html",
+    "type": "provider_methodology",
+    "finding": "SYNOP-derived preliminary daily data, UTC day; erroneous reports may remain",
+    "scope": "not equivalent to Beijing calendar-day ERA5 or local official daily observations"
+  },
+  {
+    "id": "sunshine_lead",
+    "source": "https://ggzy.zwb.xz.gov.cn/xzggzy/9956bbb7-9298-4868-a544-8cace757322b/c94dab30-5f1d-4bd1-a3f8-00a6ae98a3dc/邳州高铁片区（二期）施工招标文件.pdf",
+    "type": "government_hosted_project_document_search_excerpt",
+    "value_hours": 2350,
+    "reference_period": null,
+    "full_text_verified": false,
+    "scope": "order-of-magnitude lead only; PDF request timed out; not a same-period accuracy baseline"
+  },
+  {
+    "id": "jma_202206",
+    "source": "https://www.data.jma.go.jp/cpd/monitor/dailyview/graph_mkhtml_d.php?d=30&e=0&k=0&m=6&n=58027&r=1&s=1&y=2022",
+    "type": "archived_nearby_station_preliminary_daily_data",
+    "latitude": 34.28,
+    "longitude": 117.15,
+    "station": "58027",
+    "separation_km": 78.18273879248645,
+    "raw_file": "data/external/raw/jma_xuzhou_202206.html"
+  },
+  {
+    "id": "jma_202507",
+    "source": "https://www.data.jma.go.jp/cpd/monitor/dailyview/graph_mkhtml_d.php?d=31&e=0&k=0&m=7&n=58027&r=1&s=1&y=2025",
+    "type": "archived_nearby_station_preliminary_daily_data",
+    "latitude": 34.28,
+    "longitude": 117.15,
+    "station": "58027",
+    "separation_km": 78.18273879248645,
+    "raw_file": "data/external/raw/jma_xuzhou_202507.html"
+  }
+]

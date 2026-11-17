@@ -1,0 +1,23 @@
+[
+  {
+    "file": "jma_xuzhou_202507.html",
+    "url": "https://www.data.jma.go.jp/cpd/monitor/dailyview/graph_mkhtml_d.php?d=31&e=0&k=0&m=7&n=58027&r=1&s=1&y=2025",
+    "status": 200,
+    "bytes": 21902,
+    "encoding": "UTF-8"
+  },
+  {
+    "file": "jma_xuzhou_202206.html",
+    "url": "https://www.data.jma.go.jp/cpd/monitor/dailyview/graph_mkhtml_d.php?d=30&e=0&k=0&m=6&n=58027&r=1&s=1&y=2022",
+    "status": 200,
+    "bytes": 21905,
+    "encoding": "UTF-8"
+  },
+  {
+    "file": "cneb_xuzhou_20250705.html",
+    "url": "https://www.cneb.gov.cn/yjxx/csyj/20250705/t20250705_527246103.html",
+    "status": 200,
+    "bytes": 16026,
+    "encoding": "ISO-8859-1"
+  }
+]
